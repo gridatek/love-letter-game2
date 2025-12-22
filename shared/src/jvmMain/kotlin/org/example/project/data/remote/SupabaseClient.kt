@@ -8,8 +8,8 @@ import io.github.jan.supabase.realtime.Realtime
 
 object SupabaseClientProvider {
 
-    private const val SUPABASE_URL = "http://localhost:8000"
-    private const val SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlhdCI6MTYxNjIzOTAyMn0.th8xDWM5RdLBfWP2WVjbdXAB0BLdXPp6h4s0mjr5m2E"
+    private const val SUPABASE_URL = "http://127.0.0.1:55321"
+    private const val SUPABASE_KEY = "sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH"
 
     val client: SupabaseClient by lazy {
         createSupabaseClient(

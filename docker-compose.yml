@@ -14,7 +14,7 @@ services:
       - ./supabase/init.sql:/docker-entrypoint-initdb.d/init.sql
 
   supabase-studio:
-    image: supabase/studio:latest
+    image: supabase/studio:20231123-64e9c57
     container_name: loveletter_studio
     environment:
       SUPABASE_URL: http://kong:8000
@@ -45,7 +45,7 @@ services:
       - ./supabase/kong.yml:/var/lib/kong/kong.yml:ro
 
   auth:
-    image: supabase/gotrue:latest
+    image: supabase/gotrue:v2.183.0
     container_name: loveletter_auth
     environment:
       GOTRUE_API_HOST: 0.0.0.0
@@ -63,7 +63,7 @@ services:
       - postgres
 
   rest:
-    image: postgrest/postgrest:latest
+    image: postgrest/postgrest:v12.0.2
     container_name: loveletter_rest
     environment:
       PGRST_DB_URI: postgres://postgres:your-super-secret-password@postgres:5432/postgres
@@ -74,7 +74,7 @@ services:
       - postgres
 
   realtime:
-    image: supabase/realtime:latest
+    image: supabase/realtime:v2.30.23
     container_name: loveletter_realtime
     environment:
       DB_HOST: postgres
@@ -89,7 +89,7 @@ services:
       - postgres
 
   meta:
-    image: supabase/postgres-meta:latest
+    image: supabase/postgres-meta:v0.83.2
     container_name: loveletter_meta
     environment:
       PG_META_PORT: 8080
