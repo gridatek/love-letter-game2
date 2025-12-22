@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.project.data.repository.AuthRepository
+import org.example.project.data.repository.LocalAuthRepository
 
 data class AuthUiState(
     val isLoading: Boolean = false,
@@ -18,7 +18,7 @@ data class AuthUiState(
 
 class AuthViewModel : ViewModel() {
 
-    private val authRepository = AuthRepository()
+    private val authRepository = LocalAuthRepository.getInstance()
 
     private val _uiState = MutableStateFlow(AuthUiState())
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()

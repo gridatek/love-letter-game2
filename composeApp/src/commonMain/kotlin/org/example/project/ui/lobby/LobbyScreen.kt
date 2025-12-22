@@ -9,8 +9,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
 import org.example.project.data.remote.dto.GameDto
-import org.example.project.data.repository.GameRepository
+import org.example.project.data.repository.LocalGameRepository
 import org.example.project.viewmodel.LobbyViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -23,7 +24,8 @@ fun LobbyScreen(
     viewModel: LobbyViewModel = viewModel { LobbyViewModel() }
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val gameRepository = remember { GameRepository() }
+    val gameRepository = remember { LocalGameRepository.getInstance() }
+    val coroutineScope = rememberCoroutineScope()
     var showCreateDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
@@ -113,8 +115,10 @@ fun LobbyScreen(
                         GameCard(
                             game = game,
                             onJoin = {
-                                gameRepository.joinGame(game.id, userId).onSuccess {
-                                    onGameJoined(game.id)
+                                coroutineScope.launch {
+                                    gameRepository.joinGame(game.id, userId).onSuccess {
+                                        onGameJoined(game.id)
+                                    }
                                 }
                             }
                         )
