@@ -12,12 +12,13 @@ class AuthRepository {
 
     suspend fun signUp(email: String, password: String, username: String): Result<String> {
         return try {
-            val result = client.auth.signUpWith(Email) {
+            client.auth.signUpWith(Email) {
                 this.email = email
                 this.password = password
             }
 
-            val userId = result?.user?.id
+            val session = client.auth.currentSessionOrNull()
+            val userId = session?.user?.id
                 ?: return Result.failure(Exception("User ID not found"))
 
             val profile = ProfileDto(
@@ -35,12 +36,13 @@ class AuthRepository {
 
     suspend fun signIn(email: String, password: String): Result<String> {
         return try {
-            val result = client.auth.signInWith(Email) {
+            client.auth.signInWith(Email) {
                 this.email = email
                 this.password = password
             }
 
-            val userId = result?.user?.id
+            val session = client.auth.currentSessionOrNull()
+            val userId = session?.user?.id
                 ?: return Result.failure(Exception("User ID not found"))
 
             Result.success(userId)
