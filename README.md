@@ -1,3 +1,45 @@
+# Love Letter Game - Kotlin Multiplatform
+
+[![CI](https://github.com/YOUR_USERNAME/LoveLetterGame/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/LoveLetterGame/actions/workflows/ci.yml)
+[![Release](https://github.com/YOUR_USERNAME/LoveLetterGame/actions/workflows/release.yml/badge.svg)](https://github.com/YOUR_USERNAME/LoveLetterGame/actions/workflows/release.yml)
+[![Deploy Web](https://github.com/YOUR_USERNAME/LoveLetterGame/actions/workflows/deploy-web.yml/badge.svg)](https://github.com/YOUR_USERNAME/LoveLetterGame/actions/workflows/deploy-web.yml)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+A cross-platform multiplayer implementation of the Love Letter card game built with Kotlin Multiplatform, Compose Multiplatform, and Supabase.
+
+## 🎮 Features
+
+- ✅ **Cross-Platform**: Android, iOS, Web (Wasm), Desktop (JVM)
+- ✅ **Real-time Multiplayer**: Using Supabase for instant synchronization
+- ✅ **Full Game Logic**: All 8 Love Letter cards with proper rules
+- ✅ **User Authentication**: Sign up/sign in with Supabase Auth
+- ✅ **Game Lobby System**: Create and join games
+- ✅ **Modern UI**: Built with Compose Multiplatform
+
+## 🚀 Quick Start
+
+See [SETUP_INSTRUCTIONS.md](SETUP_INSTRUCTIONS.md) for detailed setup instructions.
+
+### Prerequisites
+- Docker & Docker Compose
+- JDK 17+
+- Android SDK (for mobile builds)
+
+### Run Locally
+
+```bash
+# Start Supabase
+docker-compose up -d
+
+# Run Web version
+./gradlew :composeApp:wasmJsBrowserDevelopmentRun
+
+# Run Desktop version
+./gradlew :composeApp:run
+```
+
+## 📱 Platforms
+
 This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM), Server.
 
 * [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
@@ -17,6 +59,61 @@ This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM
 * [/shared](./shared/src) is for the code that will be shared between all targets in the project.
   The most important subfolder is [commonMain](./shared/src/commonMain/kotlin). If preferred, you
   can add code to the platform-specific folders here too.
+
+## 🏗️ CI/CD
+
+This project uses GitHub Actions for continuous integration and deployment:
+
+- **CI Pipeline**: Builds and tests on every push and PR
+  - Runs unit tests
+  - Builds all platform targets (Android, Desktop, Web)
+  - Uploads build artifacts
+  - Validates docker-compose setup
+
+- **Release Pipeline**: Creates releases when tags are pushed
+  - Builds production APK, Desktop packages, and Web bundle
+  - Creates GitHub releases with downloadable artifacts
+  - Deploys web version to GitHub Pages
+
+- **PR Checks**: Automated code review on pull requests
+  - Validates PR title format
+  - Checks APK size
+  - Runs security scans
+  - Posts build results as comments
+
+- **Dependabot**: Automatic dependency updates for GitHub Actions, Gradle, and Docker
+
+### Triggering Workflows
+
+```bash
+# Push to trigger CI
+git push origin main
+
+# Create release
+git tag -a v1.0.0 -m "Release version 1.0.0"
+git push origin v1.0.0
+
+# Manual deployment
+# Go to Actions tab → Deploy Web → Run workflow
+```
+
+## 📦 Project Structure
+
+```
+LoveLetterGame/
+├── .github/
+│   ├── workflows/
+│   │   ├── ci.yml              # Main CI pipeline
+│   │   ├── release.yml         # Release and artifact creation
+│   │   ├── pr-checks.yml       # PR validation
+│   │   └── deploy-web.yml      # Web deployment
+│   └── dependabot.yml          # Dependency updates
+├── composeApp/                 # UI application
+├── shared/                     # Shared business logic
+├── supabase/                   # Database and backend setup
+├── docker-compose.yml          # Local Supabase
+└── README.md
+```
 
 ### Build and Run Android Application
 
