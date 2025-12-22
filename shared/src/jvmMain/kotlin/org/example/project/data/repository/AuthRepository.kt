@@ -17,7 +17,7 @@ class AuthRepository {
                 this.password = password
             }
 
-            val userId = result.data?.user?.id
+            val userId = result?.user?.id
                 ?: return Result.failure(Exception("User ID not found"))
 
             val profile = ProfileDto(
@@ -40,7 +40,7 @@ class AuthRepository {
                 this.password = password
             }
 
-            val userId = result.data?.user?.id
+            val userId = result?.user?.id
                 ?: return Result.failure(Exception("User ID not found"))
 
             Result.success(userId)

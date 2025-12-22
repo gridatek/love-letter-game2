@@ -31,14 +31,36 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(libs.kotlinx.serialization.json)
+            implementation(libs.ktor.client.core)
+        }
+
+        androidMain.dependencies {
             implementation(libs.supabase.postgrest)
             implementation(libs.supabase.realtime)
             implementation(libs.supabase.auth)
-            implementation(libs.ktor.client.core)
         }
+
         jvmMain.dependencies {
+            implementation(libs.supabase.postgrest)
+            implementation(libs.supabase.realtime)
+            implementation(libs.supabase.auth)
             implementation(libs.ktor.client.cio)
         }
+
+        iosMain.dependencies {
+            implementation(libs.supabase.postgrest)
+            implementation(libs.supabase.realtime)
+            implementation(libs.supabase.auth)
+        }
+
+        jsMain.dependencies {
+            // Supabase not available for JS/Wasm yet
+        }
+
+        wasmJsMain.dependencies {
+            // Supabase not available for Wasm yet
+        }
+
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }

@@ -197,20 +197,9 @@ class GameRepository {
     }
 
     fun observeGameChanges(gameId: String): Flow<GameState?> {
-        val channel = client.channel("game_$gameId")
-
-        val gameFlow = channel.postgresChangeFlow<PostgresAction>(schema = "public") {
-            table = "games"
-            filter = "id=eq.$gameId"
-        }
-
-        return gameFlow.map {
-            try {
-                getGame(gameId).getOrNull()
-            } catch (e: Exception) {
-                null
-            }
-        }
+        // TODO: Implement real-time sync when Supabase realtime API is stable
+        // For now, return empty flow
+        return kotlinx.coroutines.flow.emptyFlow()
     }
 
     private fun mapToGameState(gameDto: GameDto, playerDtos: List<GamePlayerDto>): GameState {

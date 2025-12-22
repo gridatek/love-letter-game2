@@ -1,6 +1,7 @@
 package org.example.project.domain.model
 
 import kotlinx.serialization.Serializable
+import org.example.project.util.currentTimeMillis
 
 @Serializable
 enum class CardType(val value: Int, val displayName: String, val description: String) {
@@ -21,7 +22,7 @@ enum class CardType(val value: Int, val displayName: String, val description: St
 @Serializable
 data class Card(
     val type: CardType,
-    val id: String = "${type.name}_${System.currentTimeMillis()}_${(0..9999).random()}"
+    val id: String = "${type.name}_${currentTimeMillis()}_${(0..9999).random()}"
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
