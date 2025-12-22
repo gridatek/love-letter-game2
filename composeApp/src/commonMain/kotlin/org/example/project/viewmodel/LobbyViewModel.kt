@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.example.project.data.remote.dto.GameDto
-import org.example.project.data.repository.LocalGameRepository
+import org.example.project.data.repository.GameRepository
 
 data class LobbyUiState(
     val isLoading: Boolean = false,
@@ -18,7 +18,7 @@ data class LobbyUiState(
 
 class LobbyViewModel : ViewModel() {
 
-    private val gameRepository = LocalGameRepository.getInstance()
+    private val gameRepository = GameRepository()
 
     private val _uiState = MutableStateFlow(LobbyUiState())
     val uiState: StateFlow<LobbyUiState> = _uiState.asStateFlow()

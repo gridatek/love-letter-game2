@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.project.data.repository.LocalGameRepository
+import org.example.project.data.repository.GameRepository
 import org.example.project.domain.game.GameEngine
 import org.example.project.domain.model.*
 
@@ -24,7 +24,7 @@ class GameViewModel(
     private val userId: String
 ) : ViewModel() {
 
-    private val gameRepository = LocalGameRepository.getInstance()
+    private val gameRepository = GameRepository()
     private val gameEngine = GameEngine()
 
     private val _uiState = MutableStateFlow(GameUiState(currentUserId = userId))
